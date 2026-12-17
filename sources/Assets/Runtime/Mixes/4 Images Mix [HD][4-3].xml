@@ -1,10 +1,10 @@
-﻿<ImageComposition xsi:noNamespaceSchemaLocation="https://www.skraper.net/ImageComposition.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ImageComposition xsi:noNamespaceSchemaLocation="https://www.skraper.net/ImageComposition.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Information ShortName="Mix4 HD 4:3" LongName="4 Images Mix" Description="3DBox + Support + Screenshot (or title screenshot) + Wheel" Author="Author" />
   <Viewport Color="#00FFFFFF" Width="1280" Height="960" />
   <Drawings>
     <Item Type="Screenshot">
       <Display X="50%" Y="0%" Antialiasing="None" Width="90%" Height="90%" Anchor="TopHCenter" />
-            <Fallback Type="ScreenshotTitle">
+      <Fallback Type="ScreenshotTitle" />
     </Item>
     <Item Type="Wheel">
       <Display X="100%" Y="100%" Width="50%" Height="33%" Anchor="BottomRight" />

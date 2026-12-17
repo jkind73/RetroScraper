@@ -1,4 +1,4 @@
-﻿unit SK.Preview;
+unit SK.Preview;
 
 interface
 
@@ -15,19 +15,22 @@ implementation
 
 uses
   System.Classes, System.IOUtils, System.Hash, System.Math, System.StrUtils,
-  FMX.Graphics, Xml.XMLDoc, Xml.XMLIntf, System.Variants, SK.Json, SK.Storage,
-  SK.Mix, SK.Consts, SK.Platform, SK.Locale;
+  System.RegularExpressions, FMX.Graphics, Xml.XMLDoc, Xml.XMLIntf, System.Variants,
+  SK.Json, SK.Storage, SK.Mix, SK.Consts, SK.Platform, SK.Locale;
 
 function MixTitle(const Template: string): string;
 var
   Doc: IXMLDocument;
   Info: IXMLNode;
+  Text: string;
 begin
   Result := TPath.GetFileNameWithoutExtension(Template);
   if not TFile.Exists(Template) then
     Exit;
   try
-    Doc := LoadXMLDocument(Template);
+    Text := TFile.ReadAllText(Template, TEncoding.UTF8);
+    Text := TRegEx.Replace(Text, '(<Fallback\b[^>]*?)(?<!/)>(\s*</Item>)', '$1 />$2', [roIgnoreCase]);
+    Doc := LoadXMLData(Text);
     Info := Doc.DocumentElement.ChildNodes.FindNode('Info');
     if (Info <> nil) and Info.HasAttribute('LongName') then
       Result := VarToStr(Info.Attributes['LongName']);

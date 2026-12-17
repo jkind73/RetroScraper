@@ -30,9 +30,7 @@
 # Generated investigations and UI captures
 /sources/Docs/Design/
 /sources/Assets/Runtime/**/*.bak
-/dependencies/Player/
 __pycache__/
 *.pyc
-/sources/Tests/*
 /sources/Tools/*
 /codex-work/*
